@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tramarco Trading International - Modern Elegant Design System
+   Primary: Slate Grey
+   Background: Pure White
+   Accent: Warm Gold
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Slate Grey - Primary Brand Color */
+    --primary: 220 15% 25%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Pure White - Background */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 20%;
+    
+    /* Warm Gold - Accent */
+    --accent: 40 85% 52%;
+    --accent-foreground: 220 15% 15%;
+    
+    /* Card & Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+    
+    /* Secondary - Soft Grey */
+    --secondary: 220 20% 97%;
+    --secondary-foreground: 220 15% 25%;
+    
+    /* Muted */
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 50%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 20% 92%;
+    --input: 220 20% 92%;
+    --ring: 220 15% 25%;
+    
+    --radius: 0.375rem;
+    
+    /* Elegant Gradients */
+    --gold-gradient: linear-gradient(135deg, hsl(40 85% 52%), hsl(38 90% 58%));
+    --slate-gradient: linear-gradient(135deg, hsl(220 15% 25%), hsl(220 18% 35%));
+    --hero-overlay: linear-gradient(180deg, hsla(220, 15%, 20%, 0.92) 0%, hsla(220, 15%, 28%, 0.88) 100%);
+    --subtle-gradient: linear-gradient(180deg, hsl(220 20% 98%) 0%, hsl(0 0% 100%) 100%);
+    
+    /* Refined Shadows */
+    --shadow-xs: 0 1px 2px hsla(220, 15%, 20%, 0.03);
+    --shadow-sm: 0 2px 8px hsla(220, 15%, 20%, 0.04);
+    --shadow-md: 0 4px 20px hsla(220, 15%, 20%, 0.06);
+    --shadow-lg: 0 8px 40px hsla(220, 15%, 20%, 0.08);
+    --shadow-xl: 0 16px 60px hsla(220, 15%, 20%, 0.1);
+    --shadow-gold: 0 4px 24px hsla(40, 85%, 52%, 0.2);
+
+    /* Sidebar */
+    --sidebar-background: 220 15% 25%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 40 85% 52%;
+    --sidebar-primary-foreground: 220 15% 15%;
+    --sidebar-accent: 220 12% 35%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 12% 32%;
+    --sidebar-ring: 40 85% 52%;
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 220 10% 92%;
+    
+    --primary: 220 12% 70%;
+    --primary-foreground: 220 15% 10%;
+    
+    --card: 220 14% 11%;
+    --card-foreground: 220 10% 92%;
+    
+    --popover: 220 14% 11%;
+    --popover-foreground: 220 10% 92%;
+    
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 220 10% 92%;
+    
+    --muted: 220 10% 16%;
+    --muted-foreground: 220 8% 55%;
+    
+    --accent: 40 75% 50%;
+    --accent-foreground: 220 15% 10%;
+    
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 12% 18%;
+    --input: 220 12% 18%;
+    --ring: 40 75% 50%;
+    
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 220 10% 92%;
+    --sidebar-primary: 40 75% 50%;
+    --sidebar-primary-foreground: 220 15% 10%;
+    --sidebar-accent: 220 12% 16%;
+    --sidebar-accent-foreground: 220 10% 92%;
+    --sidebar-border: 220 12% 16%;
+    --sidebar-ring: 40 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: var(--hero-overlay);
+  }
+  
+  .gold-glow {
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .card-elevated {
+    box-shadow: var(--shadow-sm);
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-elevated:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+    border-color: hsl(var(--border) / 0.6);
+  }
+  
+  .elegant-border {
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .subtle-bg {
+    background: var(--subtle-gradient);
+  }
+}
